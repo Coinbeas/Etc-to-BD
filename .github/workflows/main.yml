@@ -1,0 +1,23 @@
+# Etc-to-BD 🇧🇩 💎
+
+**Etc-to-BD** is a professional Python-based pricing engine designed for Ethereum OTC (Over-the-Counter) desks in Bangladesh. It fetches live global exchange data and converts it to local BDT rates, factoring in MFS (bKash/Nagad) fees and network-specific gas costs.
+
+## 🌟 Key Features
+- **Live Exchange Net Sync:** Real-time ETH/USD price tracking via CoinGecko API.
+- **2FA Verified Workflow:** Architected for use with 2FA-secured exchange accounts.
+- **Smart Gas Deduction:** 
+    - **L2 Experience:** High-payout rates for Arbitrum, Base, and Polygon.
+    - **Mainnet Experience:** Automated deduction for high ERC-20 gas fees.
+- **MFS Ready:** Pre-configured for bKash, Nagad, and Rocket cash-out margins.
+
+## 🛠️ Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/YourUsername/Etc-to-BD.git
+
+# Enter the directory
+cd Etc-to-BD
+
+# Install dependencies
+pip install requests
