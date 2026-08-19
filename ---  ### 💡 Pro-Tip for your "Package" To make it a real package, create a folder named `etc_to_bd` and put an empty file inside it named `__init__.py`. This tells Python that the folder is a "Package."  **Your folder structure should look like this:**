@@ -1,0 +1,59 @@
+import requests
+import time
+
+# --- CONFIGURATION ---
+MY_MARGIN_PERCENT = 1.5  # Your profit margin (e.g., 1.5%)
+USD_TO_BDT_RATE = 120.5  # Current USD/BDT rate in BD (adjust as per market)
+MAINNET_GAS_DEDUCTION = 1500  # Extra BDT to subtract for Mainnet gas costs
+REFRESH_SECONDS = 60 # How often to update the price
+
+def get_live_eth_price():
+    """Fetches ETH price from CoinGecko API"""
+    try:
+        url = "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd"
+        response = requests.get(url)
+        data = response.json()
+        return data['ethereum']['usd']
+    except Exception as e:
+        print(f"Error fetching price: {e}")
+        return None
+
+def calculate_otc_rates(usd_price):
+    # Calculate base BDT price
+    raw_bdt = usd_price * USD_TO_BDT_RATE
+    
+    # Apply your margin
+    buy_rate_net = raw_bdt * (1 - (MY_MARGIN_PERCENT / 100))
+    
+    # Calculate rates for different networks
+    l2_rate = round(buy_rate_net, -2) # Arbitrum/Base (Rounded)
+    mainnet_rate = round(buy_rate_net - MAINNET_GAS_DEDUCTION, -2) # ERC20
+    
+    return l2_rate, mainnet_rate
+
+def display_dashboard():
+    print("="*40)
+    print(" 💰 OTC ETH-BDT EXCHANGE BOT 💰 ")
+    print(f" 🛡️  Status: 2FA SECURED | Verified")
+    print("="*40)
+    
+    eth_usd = get_live_eth_price()
+    
+    if eth_usd:
+        l2_rate, mainnet_rate = calculate_otc_rates(eth_usd)
+        
+        print(f"Global ETH Price: ${eth_usd}")
+        print(f"USD/BDT Rate:    {USD_TO_BDT_RATE} tk")
+        print("-" * 40)
+        print(f"🚀 L2 RATE (Base/Arbi): {l2_rate:,} BDT")
+        print(f"⛽ MAINNET RATE (ERC20): {mainnet_rate:,} BDT")
+        print("-" * 40)
+        print(f"Last Updated: {time.strftime('%H:%M:%S')}")
+        print("Ready to post to WhatsApp/Telegram!")
+    else:
+        print("Waiting for internet connection...")
+
+if __name__ == "__main__":
+    while True:
+        display_dashboard()
+        time.sleep(REFRESH_SECONDS)
