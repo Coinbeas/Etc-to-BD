@@ -1,0 +1,24 @@
+# 1. Add all files
+git add .
+
+# 2. Commit the changes
+git commit -m "Build: Initial package release v1.0.0"
+
+# 3. Create a Version Tag (Important!)
+git tag -a v1.0.0 -m "Release version 1.0.0 with 2FA and L2 support"
+
+# 4. Push to GitHub
+git push origin main
+git push origin v1.0.0
+# 1. Add all files
+git add .
+
+# 2. Commit the changes
+git commit -m "Build: Initial package release v1.0.0"
+
+# 3. Create a Version Tag (Important!)
+git tag -a v1.0.0 -m "Release version 1.0.0 with 2FA and L2 support"
+
+# 4. Push to GitHub
+git push origin main
+git push origin v1.0.0
